@@ -14,7 +14,7 @@ The same builds can be reached through GitHub's [commit log](https://github.com/
 
 ## Building Locally
 
-To build with Visual Studio 2017, go to the "win" directory and run "build_top.bat".  It should build the included wxWidgets (by default; if WXWIN is set, it will use that directory instead), and Audacity.  If it can't find the Visual Studio build tools, it will open a browser window where they can be downloaded.  The "Build Tools for Visual Studio 2017" should be sufficient.  The relevant components needed by the build also must be installed.  They include the 10.0.16299.0 Windows 10 SDK for Desktop, the v141 C++ compiler, and the C++ compiler form ARM64.  Enabling the "Desktop development with C++" Workload should be enough for Win32 and x64.  The ARM64 tools can be found in the installer's "Individual Components" tab.
+To build with [Visual Studio 2017](https://www.visualstudio.com/downloads/), go to the "[win](https://github.com/henricj/audacity/tree/x64/win)" directory and run "[build_top.bat](https://github.com/henricj/audacity/blob/x64/win/build_top.bat)".  It should build both wxWidgets and Audacity.  If it can't find the Visual Studio build tools, it will open a browser window where they can be downloaded.  The "Build Tools for Visual Studio 2017" should be sufficient.  The relevant components needed by the build also must be installed.  They include the 10.0.16299.0 Windows 10 SDK for Desktop, the v141 C++ compiler, and the C++ compiler form ARM64.  Enabling the "Desktop development with C++" Workload should be enough for Win32 and x64.  The ARM64 tools can be found in the installer's "Individual Components" tab.
 
 The build will respect the WXWIN environment variable if it exists, but will otherwise default to wxWidgets inside the audacity directory (from "win", it looks for "..\wxWidgets").  The following should be enough to download and compile everything:
 ```
@@ -24,13 +24,13 @@ build_top.bat
 ```
 The "git" command may need to be run from the "Git Bash", depending on how Git has been installed on the system.
 
-After the build completes, there should be Debug and Release binaries for Win32 and x64 under win\build\bin.  If using the arm64 branch, there should also be binaries for ARM64.
+After the build completes, there should be Debug and Release binaries for Win32 and x64 under win\build\bin.  If using the arm64 branch, there should also be binaries for ARM64 (Windows on ARM).
 
-There are also some options for building binaries that take advantage of Intel's SIMD instructions.  See top.proj for details.  For example, to build a x64 binary with AVX2 support, open a VS2017 command prompt (or run "VsDevCmd.bat" -arch=x64 -host_arch=x64"), go to the "win" directory, and run:
+There are also some options for building binaries that take advantage of Intel's SIMD instructions.  See [top.proj](https://github.com/henricj/audacity/blob/x64/win/top.proj) for details.  For example, to build a x64 binary with AVX2 support, open a VS2017 command prompt (or run "VsDevCmd.bat" -arch=x64 -host_arch=x64"), go to the "win" directory, and run:
 ```
 nuget restore audacity.sln
 msbuild /m /t:Build /p:Configuration=Release;Platform=x64;Architecture=avx2 top.proj
 ```
 "Architecture" can be set to sse, sse2, avx, or avx2.  (Note that SSE2 is already enabled for x64, so neither sse nor sse2 have any effect on x64.)
 
-Binaries build for Win32 should work on XP SP2 and later.  Builds that include AVX or AVX2 require Windows 7 SP1 or later (the earlier versions of Windows do not support those extensions).  Othrewise, the binaries should run on Vista SP2 or later.
+Binaries build for Win32 should work on XP SP2 and later.  Builds that include AVX or AVX2 require Windows 7 SP1 or later (the earlier versions of Windows do not support those extensions).  All other binaries should run on Vista SP2 or later.
