@@ -1,4 +1,18 @@
-The x64 branch supports Win32 and x64 builds on VS2013, VS2015, and VS2017. It also adds support for using <random> instead of rand(). The post-vs2013 branch has only the changes needed to compile for Win32 with VS2017. The arm64 branch is on top of the x64 branch and adds support for building ARM64 binaries (so far, completely untested).
+The default [x64 branch](https://github.com/henricj/audacity/tree/x64) supports Win32 (x86) and x64 builds on VS2013, VS2015, and VS2017. It also uses [&lt;random&gt;](http://www.cplusplus.com/reference/random/) instead of [rand()](http://www.cplusplus.com/reference/cstdlib/rand/)(Microsoft's implementation is [broken](https://channel9.msdn.com/Events/GoingNative/2013/rand-Considered-Harmful), but can't be changed for backwards compatibility reasons). The [post-vs2013 branch](https://github.com/henricj/audacity/tree/post-vs2013) has the minimum changes needed to compile for Win32 with VS2017. The [arm64 branch](https://github.com/henricj/audacity/tree/arm64) is on top of the x64 branch and adds support for building ARM64 binaries (binaries are produced, but have never been tested since no Windows on ARM hardware is available).
+
+The VS2017 builds use a [fork](https://github.com/henricj/wxWidgets/tree/audacity30) of [Audacity's wxWidgets](https://github.com/audacity/wxWidgets) through a "wxWidgets" submodule in the root of the Audacity tree.  There is also an [arm64 branch](https://github.com/henricj/wxWidgets/tree/arm64) on top of the [audacity30 branch](https://github.com/henricj/wxWidgets/tree/audacity30) with the changes needed to build for ARM64.
+
+## CI Builds
+AppVeyor is set up to do CI builds for Windows, so if the point is only to get binary without making any local changes, then executables can be found here: https://ci.appveyor.com/projects
+The most interesting one is probably going to be the one with the VS2017, x64 branch builds: https://ci.appveyor.com/project/henricj/audacity/history
+
+Select a recent [build](https://ci.appveyor.com/project/henricj/audacity/build/1.0.253), then click the job of most interest, say [x64/avx2](https://ci.appveyor.com/project/henricj/audacity/build/1.0.253/job/wokbin1cyji15y8s).  There is an "[Artifacts](https://ci.appveyor.com/project/henricj/audacity/build/1.0.253/job/wokbin1cyji15y8s/artifacts)" tab with the actual [zip file](https://ci.appveyor.com/api/buildjobs/wokbin1cyji15y8s/artifacts/win%2Fbuild%2Faudacity-x64_avx2-1.0.253-2687437394a2c6a113be22db448d13c59d1c5d94-Visual%20Studio%202017.zip) containing the executable furthest to the right.
+
+If the official nightly builds aren't working for some reason, nearly the same thing can be found under the "[audacity master](https://ci.appveyor.com/project/henricj/audacity-n5suy/history)" CI project.  Since several different branches are built by "audacity master", look for the ones that actually say "master" in the column that indicates the build's branch (that's the second column with the tiny light-gray over white text).
+
+The same builds can be reached through GitHub's [commit log](https://github.com/henricj/audacity/commits/x64).  Click the little green checkmark next to the latest commit and follow the AppVeyor link to that commit's build (the Travis link goes to a build for Linux).
+
+## Building Locally
 
 To build with Visual Studio 2017, go to the "win" directory and run "build_top.bat".  It should build the included wxWidgets (by default; if WXWIN is set, it will use that directory instead), and Audacity.  If it can't find the Visual Studio build tools, it will open a browser window where they can be downloaded.  The "Build Tools for Visual Studio 2017" should be sufficient.  The relevant components needed by the build also must be installed.  They include the 10.0.16299.0 Windows 10 SDK for Desktop, the v141 C++ compiler, and the C++ compiler form ARM64.  Enabling the "Desktop development with C++" Workload should be enough for Win32 and x64.  The ARM64 tools can be found in the installer's "Individual Components" tab.
 
@@ -17,6 +31,6 @@ There are also some options for building binaries that take advantage of Intel's
 nuget restore audacity.sln
 msbuild /m /t:Build /p:Configuration=Release;Platform=x64;Architecture=avx2 top.proj
 ```
-"Architecture" can also be set to sse, sse2, or avx.  (Note that SSE2 is already on by default for x64.)
+"Architecture" can be set to sse, sse2, avx, or avx2.  (Note that SSE2 is already enabled for x64, so neither sse nor sse2 have any effect on x64.)
 
 Binaries build for Win32 should work on XP SP2 and later.  Builds that include AVX or AVX2 require Windows 7 SP1 or later (the earlier versions of Windows do not support those extensions).  Othrewise, the binaries should run on Vista SP2 or later.
