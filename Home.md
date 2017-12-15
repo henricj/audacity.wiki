@@ -8,6 +8,9 @@ The VS2017 builds use a [fork](https://github.com/henricj/wxWidgets/tree/audacit
 AppVeyor is set up to do CI builds for Windows, so if the point is only to get binary without making any local changes, then executables can be found here: https://ci.appveyor.com/projects
 The most interesting one is probably going to be the one with the VS2017, x64 branch builds: https://ci.appveyor.com/project/henricj/audacity/history
 
+Builds for ARM64 are available, but have never been tested due to a lack of Windows on ARM hardware:
+https://ci.appveyor.com/project/henricj/audacity-gmix1/history
+
 Select a recent [build](https://ci.appveyor.com/project/henricj/audacity/build/1.0.253), then click the job of most interest, say [x64/avx2](https://ci.appveyor.com/project/henricj/audacity/build/1.0.253/job/wokbin1cyji15y8s).  There is an "[Artifacts](https://ci.appveyor.com/project/henricj/audacity/build/1.0.253/job/wokbin1cyji15y8s/artifacts)" tab with the actual [zip file](https://ci.appveyor.com/api/buildjobs/wokbin1cyji15y8s/artifacts/win%2Fbuild%2Faudacity-x64_avx2-1.0.253-2687437394a2c6a113be22db448d13c59d1c5d94-Visual%20Studio%202017.zip) containing the executable furthest to the right.
 
 If the official nightly builds aren't working for some reason, nearly the same thing can be found under the "[audacity master](https://ci.appveyor.com/project/henricj/audacity-n5suy/history)" CI project.  Since several different branches are built by "audacity master", look for the ones that actually say "master" in the column that indicates the build's branch (that's the second column with the tiny light-gray over white text).
