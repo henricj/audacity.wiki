@@ -7,6 +7,13 @@ The [post-vs2013 branch](https://github.com/henricj/audacity/tree/post-vs2013) h
 The VS2017 builds use a [fork](https://github.com/henricj/wxWidgets/tree/audacity30) of [Audacity's wxWidgets](https://github.com/audacity/wxWidgets) through a "wxWidgets" submodule in the root of the Audacity tree.  There is also an [arm64 branch](https://github.com/henricj/wxWidgets/tree/arm64) on top of the [audacity30 branch](https://github.com/henricj/wxWidgets/tree/audacity30) with the changes needed to build for ARM64.
 
 ## CI Builds
+AppVeyor x64 [![Build status](https://ci.appveyor.com/api/projects/status/acbs8m3vavu51yeu/branch/x64?svg=true)](https://ci.appveyor.com/project/henricj/audacity/branch/x64)
+AppVeyor master [![Build status](https://ci.appveyor.com/api/projects/status/acbs8m3vavu51yeu/branch/master?svg=true)](https://ci.appveyor.com/project/henricj/audacity/branch/master)
+
+Travis x64 [![Build Status](https://travis-ci.org/henricj/audacity.svg?branch=x64)](https://travis-ci.org/henricj/audacity)
+
+Travis master [![Build Status](https://travis-ci.org/henricj/audacity.svg?branch=master)](https://travis-ci.org/henricj/audacity)
+
 [AppVeyor](https://www.appveyor.com/) is set up to do [CI](https://en.wikipedia.org/wiki/Continuous_integration) builds for Windows, so if the point is only to get a binary without making any local changes, then executables can be found here: https://ci.appveyor.com/projects
 
 The most interesting one is probably going to be the one with the VS2017, x64 branch builds: https://ci.appveyor.com/project/henricj/audacity/history
