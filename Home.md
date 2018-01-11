@@ -13,9 +13,9 @@ The VS2017 builds use a [fork](https://github.com/henricj/wxWidgets/tree/audacit
 
 [![Build status](https://ci.appveyor.com/api/projects/status/4fdw8hf8ca6ktofd/branch/post-vs2013?svg=true)](https://ci.appveyor.com/project/henricj/audacity-n5suy/branch/post-vs2013) AppVeyor post-vs2013
 
-[![Build Status](https://travis-ci.org/henricj/audacity.svg?branch=x64)](https://travis-ci.org/henricj/audacity)Travis x64
+[![Build Status](https://travis-ci.org/henricj/audacity.svg?branch=x64)](https://travis-ci.org/henricj/audacity) Travis x64
 
-[![Build Status](https://travis-ci.org/henricj/audacity.svg?branch=master)](https://travis-ci.org/henricj/audacity)Travis master
+[![Build Status](https://travis-ci.org/henricj/audacity.svg?branch=master)](https://travis-ci.org/henricj/audacity) Travis master
 
 [AppVeyor](https://www.appveyor.com/) is set up to do [CI](https://en.wikipedia.org/wiki/Continuous_integration) builds for Windows, so if the point is only to get a binary without making any local changes, then executables can be found here: https://ci.appveyor.com/projects
 
