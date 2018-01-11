@@ -8,7 +8,10 @@ The VS2017 builds use a [fork](https://github.com/henricj/wxWidgets/tree/audacit
 
 ## CI Builds
 AppVeyor x64 [![Build status](https://ci.appveyor.com/api/projects/status/acbs8m3vavu51yeu/branch/x64?svg=true)](https://ci.appveyor.com/project/henricj/audacity/branch/x64)
-AppVeyor master [![Build status](https://ci.appveyor.com/api/projects/status/acbs8m3vavu51yeu/branch/master?svg=true)](https://ci.appveyor.com/project/henricj/audacity/branch/master)
+
+AppVeyor master [![Build status](https://ci.appveyor.com/api/projects/status/4fdw8hf8ca6ktofd/branch/master?svg=true)](https://ci.appveyor.com/project/henricj/audacity-n5suy/branch/master)
+
+AppVeyor post-vs2013[![Build status](https://ci.appveyor.com/api/projects/status/4fdw8hf8ca6ktofd/branch/post-vs2013?svg=true)](https://ci.appveyor.com/project/henricj/audacity-n5suy/branch/post-vs2013)
 
 Travis x64 [![Build Status](https://travis-ci.org/henricj/audacity.svg?branch=x64)](https://travis-ci.org/henricj/audacity)
 
